@@ -5,6 +5,7 @@ RUN apt update && \
 	add-apt-repository ppa:longsleep/golang-backports && \
 	apt update && \
 	apt-get install -y \
+		build-essential \		
 		curl \
 		gdb \
 		golang-go \
