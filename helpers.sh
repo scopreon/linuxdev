@@ -14,8 +14,8 @@ function linux() {
 	fi
 
 	_activate_linux
-	my_dir="${PWD#"$HOME/Programming/"}"	
+	my_dir="${PWD#"$HOME/Programming"}"	
 	container_id=$(docker ps --filter name=$_LINUXDEV_NAME --quiet)
-	docker exec -it -w /workspace/$my_dir $container_id bash
+	docker exec -it -w /workspace$my_dir $container_id bash
 }
 
