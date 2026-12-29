@@ -7,6 +7,12 @@ function _activate_linux() {
 	fi
 }
 
+function linux_restart() {
+	container_id=$(docker ps --filter name=$_LINUXDEV_NAME --quiet)
+	docker rm --force $container_id
+	_activate_linux
+}
+
 function linux() {
 	if [[ $PWD/ != $HOME/Programming/* ]]; then
 		echo "YOU CAN'T EXECUTE THIS OUTSIDE OF $HOME/Programming"
@@ -18,4 +24,3 @@ function linux() {
 	container_id=$(docker ps --filter name=$_LINUXDEV_NAME --quiet)
 	docker exec -it -w /workspace$my_dir $container_id bash
 }
-
