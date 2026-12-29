@@ -3,7 +3,7 @@ _LINUXDEV_NAME=linuxdev
 function _activate_linux() {
 	container_id=$(docker ps --filter name=$_LINUXDEV_NAME --quiet)
 	if [[ -z $container_id ]]; then
-		docker run -dit --name $_LINUXDEV_NAME -v ~/Programming:/workspace --cap-add=SYS_PTRACE --privileged --rm linuxdev > /dev/null
+		docker run -dit --name $_LINUXDEV_NAME -v ~/Programming:/workspace --cap-add=SYS_PTRACE --privileged --rm linuxdev:local > /dev/null
 	fi
 }
 
